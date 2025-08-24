@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>InvestingNU — where creation & possibility are endless</title>
+  <meta name="description" content="InvestingNU is the hub where creators and investors connect — a middleman/agent platform for ideas, inventions, startups, films, and books (no crypto/collections)." />
+  
+  <!-- Fonts: Horizon (local placeholder), Horizon Outlined (local placeholder), League Spartan (Google), Century Gothic (system) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    /* If you provide the Horizon/Horizon Outlined font files, drop them into /assets/fonts and these @font-face rules will pick them up */
+    @font-face {
+      font-family: 'Horizon';
+      src: url('/assets/fonts/Horizon.ttf') format('truetype');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'HorizonOutline';
+      src: url('/assets/fonts/Horizon-Outlined.ttf') format('truetype');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root{
+      --orange: #FF8A10;
+      --lavender:#d1d3eb;
+      --navy:#040720;
+      --blue:#155ac1;
+      --black:#000000;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background: var(--navy);
+      color: var(--lavender);
+      font-family: "Century Gothic", CenturyGothic, "League Spartan", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      line-height:1.5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Header / Hero */
+    .hero{
+      min-height: 100vh;
+      display:grid;
+      grid-template-rows: 1fr auto;
+    }
+    .hero-inner{
+      display:grid;
+      place-items:center;
+      padding: clamp(24px, 4vw, 60px);
+      gap: clamp(20px, 3vw, 40px);
+    }
+    .brand-lockup{
+      display:flex;
+      align-items:center;
+      gap: clamp(16px, 3vw, 28px);
+      flex-wrap:wrap;
+    }
+    .logo{
+      width: clamp(72px, 10vw, 120px);
+      height: clamp(72px, 10vw, 120px);
+      border-radius:50%;
+      display:grid;place-items:center;
+      background: transparent;
+    }
+    .logo img{max-width:100%; height:auto; display:block}
+
+    .title{
+      display:flex; flex-direction:column; align-items:flex-start;
+    }
+    .title .word{
+      font-family: 'Horizon', 'League Spartan', Impact, Arial Black, sans-serif;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      line-height: 0.9;
+      color: var(--orange);
+      text-transform: uppercase;
+      font-size: clamp(40px, 9vw, 108px);
+      margin:0;
+    }
+
+    .tagline{
+      font-family: 'League Spartan', system-ui, sans-serif;
+      font-weight: 500;
+      font-size: clamp(16px, 2.2vw, 24px);
+      color: var(--lavender);
+      opacity: 0.9;
+      margin-top: 8px;
+    }
+
+    /* CTA Blocks */
+    .cta-row{
+      display:flex;
+      gap: clamp(16px, 3vw, 32px);
+      flex-wrap:wrap;
+      justify-content:center;
+      margin-top: clamp(16px, 3vw, 32px);
+    }
+    .cta{
+      --pad: clamp(14px, 2.8vw, 22px);
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      text-decoration:none;
+      background: var(--lavender);
+      color: var(--navy);
+      border-radius: 18px;
+      padding: var(--pad) clamp(26px, 6vw, 42px);
+      font-family: 'League Spartan', system-ui, sans-serif;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-size: clamp(16px, 2.6vw, 24px);
+      box-shadow: 0 6px 24px rgba(0,0,0,0.35);
+      transition: transform .15s ease, box-shadow .2s ease, background .2s ease, color .2s ease;
+      border: 2px solid transparent;
+    }
+    .cta:focus{outline:none; box-shadow:0 0 0 4px rgba(255,138,16,.35)}
+    .cta:hover{transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0,0,0,0.45)}
+    .cta.cta-creator:hover{background: var(--orange); color: var(--black)}
+    .cta.cta-investor:hover{background: var(--blue); color: white}
+
+    /* Footer palette chips */
+    .palette{
+      display:flex; gap:10px; align-items:center; justify-content:center; padding: 18px; opacity:.9
+    }
+    .chip{width:28px;height:28px;border-radius:50%}
+    .chip.orange{background:var(--orange)}
+    .chip.lavender{background:var(--lavender)}
+    .chip.navy{background:var(--navy); outline:1px solid rgba(255,255,255,.1)}
+    .chip.blue{background:var(--blue)}
+    .chip.black{background:#000}
+
+    /* Accessibility helpers */
+    a.skip{
+      position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden
+    }
+    a.skip:focus{position:static;width:auto;height:auto;padding:8px 12px;background:var(--orange);color:#000}
+
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <main id="main" class="hero" role="main" aria-label="Landing">
+    <div class="hero-inner">
+      <div class="brand-lockup" aria-label="InvestingNU brand">
+        <div class="logo" aria-hidden="true">
+          <!-- Replace logo.png with your actual logo file path -->
+          <img src="/assets/logo.png" alt="InvestingNU logo" />
+        </div>
+        <div class="title">
+          <h1 class="word" aria-label="InvestingNU">Investing<br/>NU</h1>
+          <p class="tagline">where creation &amp; possibility are endless</p>
+        </div>
+      </div>
+
+      <div class="cta-row" aria-label="Primary actions">
+        <a class="cta cta-investor" href="/investor.html" aria-label="Browse ideas as an investor">Investor</a>
+        <a class="cta cta-creator" href="/creator.html" aria-label="Post an idea as a creator">Creator</a>
+      </div>
+    </div>
+
+    <footer class="palette" aria-label="Brand palette">
+      <div class="chip orange" title="#FF8A10"></div>
+      <div class="chip lavender" title="#d1d3eb"></div>
+      <div class="chip blue" title="#155ac1"></div>
+      <div class="chip navy" title="#040720"></div>
+      <div class="chip black" title="#000000"></div>
+    </footer>
+  </main>
+  <noscript>Your browser has JavaScript disabled. Navigation still works, but some interactive features may be limited.</noscript>
+</body>
+</html>
